@@ -12,7 +12,6 @@ import {
   defaultWizardData,
   type Lang,
   type WizardData,
-  type WizardMode,
 } from "@/lib/wizardSchema";
 
 interface WizardContextValue {
@@ -25,7 +24,6 @@ interface WizardContextValue {
   resetData: () => void;
   showOutput: boolean;
   setShowOutput: (v: boolean) => void;
-  setWizardMode: (mode: WizardMode) => void;
 }
 
 const WizardContext = createContext<WizardContextValue | null>(null);
@@ -46,12 +44,6 @@ export function WizardProvider({ children }: { children: ReactNode }) {
     setShowOutput(false);
   }, []);
 
-  const setWizardMode = useCallback((mode: WizardMode) => {
-    setStep(1);
-    setShowOutput(false);
-    setData((prev) => ({ ...prev, wizardMode: mode }));
-  }, []);
-
   const value = useMemo<WizardContextValue>(
     () => ({
       lang,
@@ -63,9 +55,8 @@ export function WizardProvider({ children }: { children: ReactNode }) {
       resetData,
       showOutput,
       setShowOutput,
-      setWizardMode,
     }),
-    [lang, step, data, updateData, resetData, showOutput, setWizardMode],
+    [lang, step, data, updateData, resetData, showOutput],
   );
 
   return <WizardContext.Provider value={value}>{children}</WizardContext.Provider>;

@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useWizard } from "./WizardContext";
 import { tr } from "@/lib/translations";
-import { generateSystemInstruction } from "@/lib/generatePrompt";
 import {
   buildDevRulesBundle,
   devRulesBundleToStorageString,
@@ -18,70 +17,45 @@ interface CompletenessField {
 }
 
 function getCompletenessFields(data: WizardData, lang: Lang): CompletenessField[] {
-  return [
-    { label: tr("step1.title", lang), filled: Boolean(data.domain || data.customDomain) },
-    { label: tr("step2.title", lang), filled: Boolean(data.jobTitle) },
-    { label: tr("step3.title", lang), filled: Boolean(data.coreConviction) },
-    { label: tr("step4.title", lang), filled: Boolean(data.toneProfile.length || data.customTone) },
-    { label: tr("step5.title", lang), filled: Boolean(data.targetAudience) },
-    { label: tr("step6.title", lang), filled: data.checklist.length > 0 },
-    { label: tr("step7.title", lang), filled: Boolean(data.alwaysDo || data.neverDo) },
-    { label: tr("step8.title", lang), filled: Boolean(data.assistantName) },
-  ];
-}
-
-function getDevCompletenessFields(data: WizardData, lang: Lang): CompletenessField[] {
   const d = data.devRules;
   return [
-    { label: tr("dev.step1.title", lang), filled: Boolean(d.archetype) },
-    { label: tr("dev.step2.title", lang), filled: Boolean(d.techStack.trim() || d.architectureNotes.trim()) },
-    { label: tr("step3.title", lang), filled: Boolean(data.coreConviction) },
-    { label: tr("step4.title", lang), filled: Boolean(data.toneProfile.length || data.customTone) },
-    { label: tr("step5.title", lang), filled: Boolean(data.targetAudience) },
-    { label: tr("dev.step6.title", lang), filled: data.checklist.length > 0 },
-    { label: tr("step7.title", lang), filled: Boolean(data.alwaysDo || data.neverDo) },
-    { label: tr("dev.step8.title", lang), filled: Boolean(data.assistantName) },
+    { label: tr("rules.step1.title", lang), filled: Boolean(d.archetype) },
+    {
+      label: tr("rules.step2.title", lang),
+      filled: Boolean(d.techStack.trim() || d.architectureNotes.trim()),
+    },
+    { label: tr("rules.step3.title", lang), filled: Boolean(data.coreConviction) },
+    {
+      label: tr("rules.step4.title", lang),
+      filled: Boolean(data.toneProfile.length || data.customTone),
+    },
+    { label: tr("rules.step5.title", lang), filled: Boolean(data.targetAudience) },
+    { label: tr("rules.step6.title", lang), filled: data.checklist.length > 0 },
+    { label: tr("rules.step7.title", lang), filled: Boolean(data.alwaysDo || data.neverDo) },
+    { label: tr("rules.step8.title", lang), filled: Boolean(data.assistantName) },
   ];
 }
 
 export default function OutputScreen() {
   const { lang, data, setStep, setShowOutput, resetData } = useWizard();
   const { toast } = useToast();
-  const [tabId, setTabId] = useState<string>("instruction");
+  const [tabId, setTabId] = useState<string>("AGENTS.md");
   const [linkBusy, setLinkBusy] = useState(false);
 
-  const isDev = data.wizardMode === "dev_rules";
-  const devBundle = useMemo(
-    () => (isDev ? buildDevRulesBundle(data, lang) : []),
-    [isDev, data, lang],
-  );
-  const assistantInstruction = useMemo(
-    () => generateSystemInstruction(data, lang),
-    [data, lang],
-  );
-  const generatedPromptForSubmit = isDev
-    ? devRulesBundleToStorageString(devBundle)
-    : assistantInstruction;
+  const devBundle = useMemo(() => buildDevRulesBundle(data, lang), [data, lang]);
+  const generatedPromptForSubmit = devRulesBundleToStorageString(devBundle);
 
-  useEffect(() => {
-    setTabId(isDev ? "AGENTS.md" : "instruction");
-  }, [isDev]);
-
-  const fields = isDev ? getDevCompletenessFields(data, lang) : getCompletenessFields(data, lang);
-  const domain = data.domain ? tr(`step1.domains.${data.domain}`, lang) : data.customDomain;
+  const fields = getCompletenessFields(data, lang);
   const archetypeLabel = tr(`dev.archetype.${data.devRules.archetype}`, lang);
 
   const activeText = useMemo(() => {
     if (tabId === "kickoff") return data.kickoffMessage ?? "";
-    if (isDev) {
-      const f = devBundle.find((x) => x.path === tabId);
-      return f?.content ?? "";
-    }
-    return assistantInstruction;
-  }, [tabId, isDev, devBundle, data.kickoffMessage, assistantInstruction]);
+    const f = devBundle.find((x) => x.path === tabId);
+    return f?.content ?? "";
+  }, [tabId, devBundle, data.kickoffMessage]);
 
   const charCount = activeText.length;
-  const charMax = isDev ? 120_000 : 8000;
+  const charMax = 120_000;
   const charColor =
     charCount > charMax
       ? "bg-(--color-destructive)"
@@ -90,7 +64,6 @@ export default function OutputScreen() {
         : "bg-(--color-primary)";
   const charPct = Math.min((charCount / charMax) * 100, 100);
 
-  // Log the submission exactly once per arrival at this screen.
   const hasLoggedRef = useRef(false);
   useEffect(() => {
     if (hasLoggedRef.current) return;
@@ -121,7 +94,7 @@ export default function OutputScreen() {
       });
   }, [data, lang, generatedPromptForSubmit, toast]);
 
-  const filePrefix = data.assistantName?.trim() || "assistant";
+  const filePrefix = data.assistantName?.trim() || "dev-rules";
   const hasKickoff = Boolean(data.kickoffMessage?.trim());
   const canUseActive =
     tabId === "kickoff" ? hasKickoff : Boolean(activeText.trim());
@@ -200,17 +173,13 @@ export default function OutputScreen() {
   return (
     <div className="wizard-shell space-y-6 py-6 sm:py-8">
       <h2 className="text-center text-xl font-semibold sm:text-2xl">
-        {isDev ? tr("output.titleDev", lang) : tr("output.title", lang)}
+        {tr("output.title", lang)}
       </h2>
 
       <div className="card-elevated space-y-4 p-4 sm:p-6">
         <div className="space-y-1">
           <h3 className="text-lg font-semibold">{data.assistantName || "—"}</h3>
-          {isDev ? (
-            <p className="text-sm text-(--color-muted-foreground)">{archetypeLabel}</p>
-          ) : (
-            domain && <p className="text-sm text-(--color-muted-foreground)">{domain}</p>
-          )}
+          <p className="text-sm text-(--color-muted-foreground)">{archetypeLabel}</p>
           {data.description && <p className="text-sm">{data.description}</p>}
         </div>
 
@@ -244,9 +213,7 @@ export default function OutputScreen() {
             <span>
               {tr("output.charCount", lang)}: {charCount.toLocaleString()}
             </span>
-            <span>
-              {isDev ? tr("output.maxCharsDev", lang) : tr("output.maxChars", lang)}
-            </span>
+            <span>{tr("output.maxCharsHint", lang)}</span>
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-(--color-muted)">
             <div
@@ -259,37 +226,22 @@ export default function OutputScreen() {
 
       <div className="card-elevated overflow-hidden">
         <div className="flex flex-wrap border-b border-(--color-border)">
-          {isDev
-            ? devBundle.map((f) => (
-                <button
-                  key={f.path}
-                  type="button"
-                  onClick={() => setTabId(f.path)}
-                  className={`min-w-0 flex-1 px-2 py-2.5 text-xs font-medium transition-colors min-[400px]:px-3 min-[400px]:py-3 min-[400px]:text-sm ${
-                    tabId === f.path
-                      ? "border-b-2 border-(--color-primary) text-(--color-primary)"
-                      : "text-(--color-muted-foreground)"
-                  }`}
-                >
-                  <span className="block truncate" title={f.path}>
-                    {f.path.replace(".cursor/rules/", "")}
-                  </span>
-                </button>
-              ))
-            : null}
-          {!isDev ? (
+          {devBundle.map((f) => (
             <button
+              key={f.path}
               type="button"
-              onClick={() => setTabId("instruction")}
-              className={`flex-1 px-2 py-2.5 text-xs font-medium transition-colors min-[400px]:px-4 min-[400px]:py-3 min-[400px]:text-sm ${
-                tabId === "instruction"
+              onClick={() => setTabId(f.path)}
+              className={`min-w-0 flex-1 px-2 py-2.5 text-xs font-medium transition-colors min-[400px]:px-3 min-[400px]:py-3 min-[400px]:text-sm ${
+                tabId === f.path
                   ? "border-b-2 border-(--color-primary) text-(--color-primary)"
                   : "text-(--color-muted-foreground)"
               }`}
             >
-              {tr("output.tabInstruction", lang)}
+              <span className="block truncate" title={f.path}>
+                {f.path.replace(".cursor/rules/", "")}
+              </span>
             </button>
-          ) : null}
+          ))}
           <button
             type="button"
             onClick={() => setTabId("kickoff")}

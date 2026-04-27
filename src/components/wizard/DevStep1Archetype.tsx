@@ -46,8 +46,8 @@ export default function DevStep1Archetype() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-1 text-xl font-semibold sm:text-2xl">{tr("dev.step1.title", lang)}</h2>
-        <p className="text-(--color-muted-foreground)">{tr("dev.step1.subtitle", lang)}</p>
+        <h2 className="mb-1 text-xl font-semibold sm:text-2xl">{tr("rules.step1.title", lang)}</h2>
+        <p className="text-(--color-muted-foreground)">{tr("rules.step1.subtitle", lang)}</p>
       </div>
 
       <ContextDocumentUpload
@@ -75,11 +75,11 @@ export default function DevStep1Archetype() {
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">{tr("dev.step1.baselineId", lang)}</label>
+        <label className="mb-2 block text-sm font-medium">{tr("rules.step1.baselineId", lang)}</label>
         <input
           type="text"
           className="input-field"
-          placeholder={tr("dev.step1.baselineIdPlaceholder", lang)}
+          placeholder={tr("rules.step1.baselineIdPlaceholder", lang)}
           value={data.devRules.orgBaselineId}
           onChange={(e) =>
             updateData({ devRules: { ...data.devRules, orgBaselineId: e.target.value } })
@@ -97,16 +97,16 @@ export default function DevStep1Archetype() {
           }
         />
         <span className="text-sm">
-          <span className="font-medium">{tr("dev.step1.publicWeb", lang)}</span>
+          <span className="font-medium">{tr("rules.step1.publicWeb", lang)}</span>
           <span className="mt-0.5 block text-(--color-muted-foreground)">
-            {tr("dev.step1.publicWebHint", lang)}
+            {tr("rules.step1.publicWebHint", lang)}
           </span>
         </span>
       </label>
 
       <div>
-        <h3 className="mb-2 text-sm font-medium">{tr("dev.step1.modules", lang)}</h3>
-        <p className="mb-3 text-xs text-(--color-muted-foreground)">{tr("dev.step1.modulesHint", lang)}</p>
+        <h3 className="mb-2 text-sm font-medium">{tr("rules.step1.modules", lang)}</h3>
+        <p className="mb-3 text-xs text-(--color-muted-foreground)">{tr("rules.step1.modulesHint", lang)}</p>
         <ul className="space-y-2">
           {RULE_MODULES.map((id) => (
             <li key={id}>
@@ -125,7 +125,7 @@ export default function DevStep1Archetype() {
       </div>
 
       <div className="info-box">
-        <p className="text-sm">{tr("dev.step1.info", lang)}</p>
+        <p className="text-sm">{tr("rules.step1.info", lang)}</p>
       </div>
     </div>
   );

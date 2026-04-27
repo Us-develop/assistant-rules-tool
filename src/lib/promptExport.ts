@@ -31,8 +31,8 @@ export function downloadPromptPdf(
         ? "Kick-off bericht"
         : "Kick-off message"
       : options.lang === "nl"
-        ? "Systeeminstructie"
-        : "System instruction";
+        ? "Repo rules (export)"
+        : "Repo rules (export)";
   const title = options.titleLine ?? defaultTitle;
 
   doc.setFontSize(14);
@@ -51,12 +51,7 @@ export function downloadPromptPdf(
     y += lineH;
   }
 
-  const variantKey =
-    options.variant === "instruction"
-      ? options.lang === "nl"
-        ? "systeeminstructie"
-        : "system-instruction"
-      : "kickoff";
+  const variantKey = options.variant === "instruction" ? "repo-rules" : "kickoff";
   const fileName = `${sanitizeFilePart(options.filePrefix)}-${variantKey}.pdf`;
   doc.save(fileName);
 }
@@ -66,7 +61,7 @@ export function buildMailtoOpenInstruction(
   assistantName: string,
   activeTab: "instruction" | "kickoff",
 ): { subject: string; body: string } {
-  const name = assistantName.trim() || (lang === "nl" ? "AI-assistent" : "AI assistant");
+  const name = assistantName.trim() || (lang === "nl" ? "repo" : "repo");
   if (activeTab === "kickoff") {
     return {
       subject:
@@ -78,10 +73,10 @@ export function buildMailtoOpenInstruction(
     };
   }
   return {
-    subject: lang === "nl" ? `Systeemprompt: ${name}` : `System prompt: ${name}`,
+    subject: lang === "nl" ? `Repo rules: ${name}` : `Repo rules: ${name}`,
     body:
       lang === "nl"
-        ? "Plak hieronder je volledige systeemprompt (al gekopieerd naar je klembord).\n"
-        : "Paste your full system prompt below (already copied to your clipboard).\n",
+        ? "Plak hieronder je rules-export (al gekopieerd naar je klembord).\n"
+        : "Paste your rules export below (already copied to your clipboard).\n",
   };
 }

@@ -6,14 +6,10 @@ import { tr } from "@/lib/translations";
 import Header from "./Header";
 import ProgressBar from "./ProgressBar";
 import OutputScreen from "./OutputScreen";
-import Step1Domain from "./Step1Domain";
-import Step2Role from "./Step2Role";
 import Step3Conviction from "./Step3Conviction";
 import Step4Tone from "./Step4Tone";
 import Step5Context from "./Step5Context";
-import Step6Quality from "./Step6Quality";
 import Step7Rules from "./Step7Rules";
-import Step8Output from "./Step8Output";
 import DevStep1Archetype from "./DevStep1Archetype";
 import DevStep2Stack from "./DevStep2Stack";
 import DevStep6PRChecklist from "./DevStep6PRChecklist";
@@ -22,18 +18,7 @@ import AIAssistantPanel from "./AIAssistantPanel";
 
 const TOTAL_STEPS = 8;
 
-const ASSISTANT_STEPS: Record<number, React.FC> = {
-  1: Step1Domain,
-  2: Step2Role,
-  3: Step3Conviction,
-  4: Step4Tone,
-  5: Step5Context,
-  6: Step6Quality,
-  7: Step7Rules,
-  8: Step8Output,
-};
-
-const DEV_RULES_STEPS: Record<number, React.FC> = {
+const WIZARD_STEPS: Record<number, React.FC> = {
   1: DevStep1Archetype,
   2: DevStep2Stack,
   3: Step3Conviction,
@@ -45,9 +30,7 @@ const DEV_RULES_STEPS: Record<number, React.FC> = {
 };
 
 export default function WizardContainer() {
-  const { lang, data, step, setStep, showOutput, setShowOutput } = useWizard();
-  const STEP_COMPONENTS =
-    data.wizardMode === "dev_rules" ? DEV_RULES_STEPS : ASSISTANT_STEPS;
+  const { lang, step, setStep, showOutput, setShowOutput } = useWizard();
 
   const goNext = useCallback(() => {
     if (step < TOTAL_STEPS) {
@@ -69,7 +52,7 @@ export default function WizardContainer() {
     }
   }, [step, setStep]);
 
-  const StepComponent = STEP_COMPONENTS[step];
+  const StepComponent = WIZARD_STEPS[step];
   if (!StepComponent) {
     return null;
   }
@@ -117,11 +100,7 @@ export default function WizardContainer() {
                 onClick={goNext}
                 className="btn-primary order-2 w-full sm:order-2 sm:w-auto"
               >
-                {step === TOTAL_STEPS
-                  ? data.wizardMode === "dev_rules"
-                    ? tr("nav.finishDev", lang)
-                    : tr("nav.finish", lang)
-                  : tr("nav.next", lang)}
+                {step === TOTAL_STEPS ? tr("nav.finish", lang) : tr("nav.next", lang)}
                 <span className="material-icons-outlined text-sm">arrow_forward</span>
               </button>
             </div>

@@ -2,19 +2,16 @@
 
 import { useWizard } from "./WizardContext";
 import { tr } from "@/lib/translations";
-import type { Lang, WizardMode } from "@/lib/wizardSchema";
+import type { Lang } from "@/lib/wizardSchema";
 
 const TOTAL_STEPS = 8;
 
-function stepTitle(stepNum: number, lang: Lang, wizardMode: WizardMode): string {
-  if (wizardMode === "dev_rules" && (stepNum === 1 || stepNum === 2 || stepNum === 6 || stepNum === 8)) {
-    return tr(`dev.step${stepNum}.title`, lang);
-  }
-  return tr(`step${stepNum}.title`, lang);
+function stepTitle(stepNum: number, lang: Lang): string {
+  return tr(`rules.step${stepNum}.title`, lang);
 }
 
 export default function ProgressBar() {
-  const { step, lang, data } = useWizard();
+  const { step, lang } = useWizard();
   const steps = Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1);
   const mobileLabel = tr("progress.stepOf", lang)
     .replace("{n}", String(step))
@@ -45,7 +42,7 @@ export default function ProgressBar() {
                 )}
               </div>
               <span className="mt-1 hidden max-w-[72px] truncate text-[10px] text-(--color-muted-foreground) md:block">
-                {stepTitle(s, lang, data.wizardMode)}
+                {stepTitle(s, lang)}
               </span>
             </div>
             {i < TOTAL_STEPS - 1 && (

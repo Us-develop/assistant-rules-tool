@@ -3,15 +3,17 @@ import type { Lang } from "./wizardSchema";
 type TranslationMap = Record<string, Record<Lang, string>>;
 
 const t: TranslationMap = {
-  "app.title": { nl: "Assistant Craft Tool", en: "Assistant Craft Tool" },
-  "header.tagline": { nl: "Co-creating digital impact", en: "Co-creating digital impact" },
+  "app.title": { nl: "Team rules craft tool", en: "Team rules craft tool" },
+  "header.tagline": {
+    nl: "Genereer AGENTS.md en Cursor-regels voor je repo.",
+    en: "Generate AGENTS.md and Cursor rules for your repo.",
+  },
 
   "progress.stepOf": { nl: "Stap {n} van {total}", en: "Step {n} of {total}" },
 
   "nav.next": { nl: "Volgende", en: "Next" },
   "nav.back": { nl: "Terug", en: "Back" },
-  "nav.finish": { nl: "Genereer instructie", en: "Generate instruction" },
-  "nav.finishDev": { nl: "Genereer rules-pakket", en: "Generate rules bundle" },
+  "nav.finish": { nl: "Genereer rules-pakket", en: "Generate rules bundle" },
   "nav.startOver": { nl: "Opnieuw beginnen", en: "Start over" },
   "nav.edit": { nl: "Bewerken", en: "Edit" },
   "nav.copy": { nl: "Kopieer", en: "Copy" },
@@ -21,281 +23,154 @@ const t: TranslationMap = {
   "save.success": { nl: "Je inzending is opgeslagen.", en: "Your entry has been saved." },
   "save.failed": { nl: "Kon niet opslaan — probeer opnieuw.", en: "Could not save — please try again." },
   "save.notSubmittable": {
-    nl: "Vul minimaal een domein, functietitel of assistent-naam in — of voor dev-rules: repo-naam en archetype.",
-    en: "Please fill at least a domain, job title or assistant name — or for dev rules: repo name and archetype.",
+    nl: "Vul minimaal een repo-naam en kies een archetype.",
+    en: "Please enter a repo name and choose an archetype.",
   },
 
-  "step1.title": { nl: "Domein", en: "Domain" },
-  "step2.title": { nl: "Rol & expertise", en: "Role & expertise" },
-  "step3.title": { nl: "Kernovertuiging", en: "Core conviction" },
-  "step4.title": { nl: "Toon & stijl", en: "Tone & style" },
-  "step5.title": { nl: "Context", en: "Context" },
-  "step6.title": { nl: "Kwaliteitsfilter", en: "Quality filter" },
-  "step7.title": { nl: "Regels & scope", en: "Rules & scope" },
-  "step8.title": { nl: "Output & identiteit", en: "Output & identity" },
-
-  "step1.subtitle": {
-    nl: "Kies het domein waarin je AI-assistent specialist wordt.",
-    en: "Choose the domain your AI assistant will specialize in.",
-  },
-  "step1.domains.email": { nl: "Email & CRM", en: "Email & CRM" },
-  "step1.domains.social": { nl: "Social media", en: "Social media" },
-  "step1.domains.paid": { nl: "Paid advertising", en: "Paid advertising" },
-  "step1.domains.content": { nl: "Content & SEO", en: "Content & SEO" },
-  "step1.domains.brand": { nl: "Brand & strategy", en: "Brand & strategy" },
-  "step1.domains.conversion": { nl: "Conversion copy", en: "Conversion copy" },
-  "step1.customLabel": { nl: "Of typ een eigen subdomein", en: "Or type a custom subdomain" },
-  "step1.customPlaceholder": {
-    nl: "Bijv. 'e-commerce productbeschrijvingen'",
-    en: "E.g. 'e-commerce product descriptions'",
-  },
-  "step1.uploadTitle": {
+  "rules.documents.uploadTitle": {
     nl: "Referentiedocumenten (optioneel)",
     en: "Reference documents (optional)",
   },
-  "step1.uploadHint": {
-    nl: "Upload bv. een brandbook, contentstrategie of tone-of-voice document. PDF, TXT of Markdown — max. 4 MB per bestand. De tekst wordt gebruikt in je systeemprompt en door de AI-suggesties.",
-    en: "Upload e.g. a brand book, content strategy, or tone-of-voice doc. PDF, TXT, or Markdown — max 4 MB per file. Text is included in your system prompt and powers AI suggestions.",
+  "rules.documents.uploadHint": {
+    nl: "Upload bv. interne richtlijnen, ADR’s of een bestaande AGENTS.md. PDF, TXT of Markdown — max. 4 MB per bestand.",
+    en: "Upload internal guidelines, ADRs, or an existing AGENTS.md. PDF, TXT, or Markdown — max 4 MB per file.",
   },
-  "step1.uploadButton": {
-    nl: "Bestanden kiezen",
-    en: "Choose files",
-  },
-  "step1.uploadChars": { nl: "tekens", en: "chars" },
-  "step1.uploadRemove": { nl: "Verwijderen", en: "Remove" },
-  "step1.uploadErrorMaxFiles": {
+  "rules.documents.uploadButton": { nl: "Bestanden kiezen", en: "Choose files" },
+  "rules.documents.uploadChars": { nl: "tekens", en: "chars" },
+  "rules.documents.uploadRemove": { nl: "Verwijderen", en: "Remove" },
+  "rules.documents.uploadErrorMaxFiles": {
     nl: "Maximaal {n} bestanden.",
     en: "At most {n} files.",
   },
-  "step1.uploadErrorGeneric": {
+  "rules.documents.uploadErrorGeneric": {
     nl: "Upload mislukt. Probeer een ander bestand.",
     en: "Upload failed. Try another file.",
   },
-  "step1.uploadErrorEmpty": {
+  "rules.documents.uploadErrorEmpty": {
     nl: "Geen leesbare tekst in dit bestand.",
     en: "No readable text in this file.",
   },
-  "step1.uploadErrorTooLarge": {
+  "rules.documents.uploadErrorTooLarge": {
     nl: "Bestand te groot (max. 4 MB per bestand).",
     en: "File too large (max 4 MB per file).",
   },
-  "step1.info": {
-    nl: "Waarom dit belangrijk is: een gespecialiseerde assistent levert betere output dan een generalist. Hoe specifieker het domein, hoe relevanter de antwoorden.",
-    en: "Why this matters: a specialized assistant delivers better output than a generalist. The more specific the domain, the more relevant the answers.",
+
+  "rules.step3.title": { nl: "Technische principes", en: "Engineering principles" },
+  "rules.step3.subtitle": {
+    nl: "Wat is niet onderhandelbaar in deze codebase?",
+    en: "What is non-negotiable in this codebase?",
   },
-  "step1.guideTip": {
-    nl: "Uit de praktijkgids: begin met taak en gebruiker — wie zet de assistent in, en wat is de ene kerntaak? Benoem expliciet wat buiten scope valt. Eén smalle specialisatie wint vaker van een alleskunner.",
-    en: "From the practice guide: start with the task and user — who uses the assistant, and what is the one core job? Be explicit about what is out of scope. One narrow focus usually beats a generalist.",
+  "rules.step3.belief": { nl: "Kernprincipe (één zin)", en: "Core principle (one sentence)" },
+  "rules.step3.beliefPlaceholder": {
+    nl: "Bijv. 'Lees bestaande patronen voordat je refactor-t.'",
+    en: "E.g. 'Read existing patterns before you refactor.'",
+  },
+  "rules.step3.beliefPills.simplicity": { nl: "Kleine PR’s, duidelijke scope", en: "Small PRs, clear scope" },
+  "rules.step3.beliefPills.rhythm": { nl: "Types en tests voor risicovolle wijzigingen", en: "Types and tests for risky changes" },
+  "rules.step3.beliefPills.benefits": { nl: "Geen secrets of PII in logs", en: "No secrets or PII in logs" },
+  "rules.step3.anchor": { nl: "Kwaliteitsanker (team of standaard)", en: "Quality anchor (team or standard)" },
+  "rules.step3.anchorPlaceholder": {
+    nl: "Bijv. 'Zoals onze interne style guide v3'",
+    en: "E.g. 'Like our internal style guide v3'",
+  },
+  "rules.step3.info": {
+    nl: "Principes geven richting aan AI-tools en nieuwe developers.",
+    en: "Principles give direction to AI tools and new developers.",
+  },
+  "rules.step3.guideTip": {
+    nl: "Eén duidelijke kern wint van een lange algemene wensenlijst.",
+    en: "One clear core beats a long vague wish list.",
   },
 
-  "step2.subtitle": {
-    nl: "Definieer wie je assistent is en hoe die denkt.",
-    en: "Define who your assistant is and how it thinks.",
+  "rules.step4.title": { nl: "Communicatiestijl", en: "Communication style" },
+  "rules.step4.subtitle": {
+    nl: "Hoe schrijven jullie PR’s, comments en interne docs?",
+    en: "How do you write PRs, comments, and internal docs?",
   },
-  "step2.jobTitle": { nl: "Functietitel + senioriteitsniveau", en: "Job title + seniority level" },
-  "step2.jobTitlePlaceholder": {
-    nl: "Bijv. 'Senior Email Marketing Strategist met 10 jaar ervaring in B2B SaaS'",
-    en: "E.g. 'Senior Email Marketing Strategist with 10 years of B2B SaaS experience'",
+  "rules.step4.toneProfile": { nl: "Toon", en: "Tone" },
+  "rules.step4.tonePills.direct": { nl: "Direct & zakelijk", en: "Direct & matter-of-fact" },
+  "rules.step4.tonePills.warm": { nl: "Vriendelijk & collegiaal", en: "Friendly & collegial" },
+  "rules.step4.tonePills.energetic": { nl: "Kort & actiegericht", en: "Brief & action-oriented" },
+  "rules.step4.tonePlaceholder": { nl: "Eigen toonomschrijving…", en: "Describe your own tone…" },
+  "rules.step4.doLabel": { nl: "✓ Wel", en: "✓ Do" },
+  "rules.step4.dontLabel": { nl: "✗ Niet", en: "✗ Don't" },
+  "rules.step4.doPlaceholder": {
+    nl: "Bijv. 'Link altijd naar het issue; noem risico's expliciet'",
+    en: "E.g. 'Always link the issue; call out risks explicitly'",
   },
-  "step2.jobTitleTip": {
-    nl: "Wees specifiek. 'Copywriter' is te breed. 'Senior conversion copywriter gespecialiseerd in SaaS onboarding flows' is beter.",
-    en: "Be specific. 'Copywriter' is too broad. 'Senior conversion copywriter specialized in SaaS onboarding flows' is better.",
+  "rules.step4.dontPlaceholder": {
+    nl: "Bijv. 'Geen passive-agressieve formuleringen in reviews'",
+    en: "E.g. 'No passive-aggressive phrasing in reviews'",
   },
-  "step2.mentalLens": {
-    nl: "Mentale lens — hoe denkt de assistent?",
-    en: "Mental lens — how does the assistant think?",
+  "rules.step4.tip": {
+    nl: "Concrete voorbeeldzinnen helpen mens én model.",
+    en: "Concrete example lines help both people and models.",
   },
-  "step2.mentalLensPills.strategist": { nl: "Denkt als een strateeg", en: "Thinks like a strategist" },
-  "step2.mentalLensPills.conversion": { nl: "Test eerst op conversie", en: "Tests for conversion first" },
-  "step2.mentalLensPills.reader": { nl: "Redeneert vanuit de lezer", en: "Reasons from the reader" },
-  "step2.mentalLensPills.emotion": { nl: "Weegt emotie vs. ratio", en: "Weighs emotion vs. ratio" },
-  "step2.mentalLensPlaceholder": { nl: "Of typ een eigen mentale lens…", en: "Or type a custom mental lens…" },
-  "step2.success": { nl: "Definitie van succes", en: "Definition of success" },
-  "step2.successPlaceholder": {
-    nl: "Wanneer heeft de assistent goed werk geleverd? Bijv. 'als de output direct bruikbaar is zonder grote aanpassingen'",
-    en: "When has the assistant done good work? E.g. 'when the output is directly usable without major adjustments'",
-  },
-  "step2.guideTip": {
-    nl: "Uit de praktijkgids: omschrijf de rol als een vacature — functie, verantwoordelijkheden, en wat je níét verwacht. Die switch dwingt concreetheid. Liever expert in één opdracht dan overal gemiddeld.",
-    en: "From the practice guide: describe the role like a job post — function, responsibilities, and what you don’t expect. That forces specificity. Better an expert in one remit than mediocre everywhere.",
+  "rules.step4.guideTip": {
+    nl: "Gedragsregels met goed/slecht voorbeeld werken beter dan losse adjectieven.",
+    en: "Behavior rules with good/bad examples beat loose adjectives.",
   },
 
-  "step3.subtitle": {
-    nl: "Geef je assistent een filosofie. Zonder overtuiging klinkt het als een zoekmachine.",
-    en: "Give your assistant a philosophy. Without conviction it sounds like a search engine.",
+  "rules.step5.title": { nl: "Teamcontext", en: "Team context" },
+  "rules.step5.subtitle": {
+    nl: "Wie bouwt dit, met welke tools en welke verwachtingen?",
+    en: "Who builds this, with which tools, and what expectations?",
   },
-  "step3.belief": {
-    nl: "Centrale overtuiging in één assertieve zin",
-    en: "Central belief in one assertive sentence",
+  "rules.step5.audience": { nl: "Team & stakeholders", en: "Team & stakeholders" },
+  "rules.step5.audiencePlaceholder": {
+    nl: "Bijv. 'Platform team, 6 engineers, product owner X'",
+    en: "E.g. 'Platform team, 6 engineers, product owner X'",
   },
-  "step3.beliefPlaceholder": {
-    nl: "Bijv. 'Elk stuk copy moet eerst scanbaar zijn, dan overtuigend.'",
-    en: "E.g. 'Every piece of copy must be scannable first, then persuasive.'",
+  "rules.step5.channels": { nl: "Tools & kanalen", en: "Tools & channels" },
+  "rules.step5.channelPills": {
+    nl: "GitHub,GitLab,Linear,Jira,Slack,Notion,Figma",
+    en: "GitHub,GitLab,Linear,Jira,Slack,Notion,Figma",
   },
-  "step3.beliefPills.simplicity": { nl: "Eenvoud converteert altijd beter", en: "Simplicity always converts better" },
-  "step3.beliefPills.rhythm": { nl: "Elk kanaal heeft z'n eigen ritme", en: "Every channel has its own rhythm" },
-  "step3.beliefPills.benefits": { nl: "Voordelen verslaan features", en: "Benefits beat features" },
-  "step3.anchor": {
-    nl: "Kwaliteitsanker — referentiepersoon of merk",
-    en: "Quality anchor — reference person or brand",
+  "rules.step5.brandPromise": { nl: "Productbelofte (optioneel)", en: "Product promise (optional)" },
+  "rules.step5.brandPromisePlaceholder": {
+    nl: "Korte zin over wat gebruikers van het product mogen verwachten.",
+    en: "One short line on what users should expect from the product.",
   },
-  "step3.anchorPlaceholder": {
-    nl: "Bijv. 'Schrijf als Joanna Wiebe van Copyhackers' of 'De toon van Coolblue'",
-    en: "E.g. 'Write like Joanna Wiebe from Copyhackers' or 'The tone of Mailchimp'",
-  },
-  "step3.info": {
-    nl: "Waarom dit belangrijk is: zonder filosofie klinkt de assistent als een zoekmachine. Een kernovertuiging geeft richting aan elke output.",
-    en: "Why this matters: without a philosophy the assistant sounds like a search engine. A core conviction gives direction to every output.",
-  },
-  "step3.guideTip": {
-    nl: "Uit de praktijkgids: de systeemprompt is het DNA van je assistent — zonder duidelijke identiteit blijft het een lege schil. Kies één kern en bouw daarop: specialisatie levert vaker tevreden output dan eindeloze breedte.",
-    en: "From the practice guide: the system instruction is the assistant’s DNA — without a clear identity it’s an empty shell. Pick one core and build on it: specialization usually beats trying to cover everything.",
+  "rules.step5.guideTip": {
+    nl: "Hoe meer concrete namen (repos, teams), hoe nuttiger de uiteindelijke AGENTS.md.",
+    en: "The more concrete names (repos, teams), the more useful the final AGENTS.md.",
   },
 
-  "step4.subtitle": { nl: "Bepaal hoe je assistent klinkt.", en: "Define how your assistant sounds." },
-  "step4.toneProfile": { nl: "Toonprofiel", en: "Tone profile" },
-  "step4.tonePills.direct": { nl: "Direct & helder", en: "Direct & clear" },
-  "step4.tonePills.warm": { nl: "Warm & menselijk", en: "Warm & human" },
-  "step4.tonePills.energetic": { nl: "Energiek & actiegericht", en: "Energetic & action-oriented" },
-  "step4.tonePlaceholder": { nl: "Of beschrijf je eigen toon…", en: "Or describe your own tone…" },
-  "step4.doLabel": { nl: "✓ Wel doen", en: "✓ Do" },
-  "step4.dontLabel": { nl: "✗ Niet doen", en: "✗ Don't" },
-  "step4.doPlaceholder": {
-    nl: "Beschrijf hoe de assistent WEL moet klinken…",
-    en: "Describe how the assistant SHOULD sound…",
+  "rules.step7.title": { nl: "Regels & scope", en: "Rules & scope" },
+  "rules.step7.subtitle": {
+    nl: "Grenzen voor menselijke reviewers en coding agents.",
+    en: "Boundaries for human reviewers and coding agents.",
   },
-  "step4.dontPlaceholder": {
-    nl: "Beschrijf hoe de assistent NIET mag klinken…",
-    en: "Describe how the assistant should NOT sound…",
+  "rules.step7.alwaysDo": { nl: "Altijd doen", en: "Always do" },
+  "rules.step7.alwaysDoPlaceholder": {
+    nl: "Bijv. 'Run lint en typecheck vóór je vraagt om review'",
+    en: "E.g. 'Run lint and typecheck before requesting review'",
   },
-  "step4.tip": {
-    nl: "Tip: voeg één voorbeeldzin toe die de perfecte toon illustreert. Dat helpt de assistent enorm.",
-    en: "Tip: add one example sentence that illustrates the perfect tone. This helps the assistant enormously.",
+  "rules.step7.neverDo": { nl: "Nooit doen", en: "Never do" },
+  "rules.step7.neverDoPlaceholder": {
+    nl: "Bijv. 'Nooit credentials in chat of commits'",
+    en: "E.g. 'Never put credentials in chat or commits'",
   },
-  "step4.guideTip": {
-    nl: "Uit de praktijkgids: draai merkwaarden om in gedragsregels. 'Schrijf warm' is te vaag — geef zinnen die wél en géén toon mogen, dan leert het model van contrast, niet van een losse wens.",
-    en: "From the practice guide: turn brand values into behavior. 'Write warmly' is vague — add lines that match and that don’t, so the model learns from contrast, not a vague wish.",
+  "rules.step7.outOfScope": { nl: "Out-of-scope gedrag", en: "Out-of-scope behavior" },
+  "rules.step7.outOfScopePlaceholder": {
+    nl: "Wat moet een agent zeggen/doen bij taken buiten de repo?",
+    en: "What should an agent say/do for tasks outside this repo?",
   },
-
-  "step5.subtitle": {
-    nl: "Vertel je assistent voor wie en waar het werkt.",
-    en: "Tell your assistant who it works for and where.",
+  "rules.step7.missingInfo": { nl: "Ontbrekende context", en: "Missing context" },
+  "rules.step7.missingInfoPlaceholder": {
+    nl: "Bijv. 'Stel max. 3 verduidelijkende vragen, daarna maak een voorstel'",
+    en: "E.g. 'Ask at most 3 clarifying questions, then propose a plan'",
   },
-  "step5.audience": { nl: "Doelgroep", en: "Target audience" },
-  "step5.audiencePlaceholder": {
-    nl: "Beschrijf je ideale lezer/klant zo specifiek mogelijk…",
-    en: "Describe your ideal reader/customer as specifically as possible…",
-  },
-  "step5.channels": { nl: "Primaire kanalen", en: "Primary channels" },
-  "step5.channelPills": {
-    nl: "Email,Instagram,LinkedIn,Meta ads,Google ads,Website,Newsletter,TikTok",
-    en: "Email,Instagram,LinkedIn,Meta ads,Google ads,Website,Newsletter,TikTok",
-  },
-  "step5.brandPromise": { nl: "Merkbelofte", en: "Brand promise" },
-  "step5.brandPromisePlaceholder": {
-    nl: "Wat beloof je je klanten? In één of twee zinnen.",
-    en: "What do you promise your customers? In one or two sentences.",
-  },
-  "step5.guideTip": {
-    nl: "Uit de praktijkgids: verrijk met échte inhoud — doelgroep (ook emotioneel), merkbegrippen en productnamen. 'Houd rekening met de regels' zonder die regels in de instructie is nutteloos: het model kent enkel wat jij meegeeft.",
-    en: "From the practice guide: embed real content — audience (including emotionally), brand terms, and product names. 'Follow the rules' without the actual rules in the prompt is useless: the model only knows what you provide.",
+  "rules.step7.guideTip": {
+    nl: "Expliciet altijd/nooit voorkomt dat een model gaat improviseren waar je dat niet wilt.",
+    en: "Explicit always/never rules stop the model from improvising where you don't want it.",
   },
 
-  "step6.subtitle": {
-    nl: "Dit is de stap die de meeste builders overslaan.",
-    en: "This is the step most builders skip.",
-  },
-  "step6.checklist": { nl: "Interne checklist (max. 5 criteria)", en: "Internal checklist (max. 5 criteria)" },
-  "step6.checklistPlaceholder": {
-    nl: "Typ een criterium en druk Enter…",
-    en: "Type a criterion and press Enter…",
-  },
-  "step6.checklistPills.scannable": { nl: "Scanbaar in 5 seconden?", en: "Scannable in 5 seconds?" },
-  "step6.checklistPills.cta": { nl: "CTA aanwezig en logisch?", en: "CTA present and logical?" },
-  "step6.checklistPills.assumptions": { nl: "Geen aannames gemaakt?", en: "No assumptions made?" },
-  "step6.mistakes": { nl: "Veelgemaakte fouten in briefings", en: "Common user briefing mistakes" },
-  "step6.mistakesPlaceholder": {
-    nl: "Welke fouten maken gebruikers vaak bij het briefen? Bijv. 'te vage doelgroepomschrijving'",
-    en: "What mistakes do users commonly make when briefing? E.g. 'too vague target audience description'",
-  },
-  "step6.info": {
-    nl: "Waarom dit belangrijk is: dit is de stap die de meeste builders overslaan. Een kwaliteitsfilter voorkomt dat je assistent middelmatige output levert.",
-    en: "Why this matters: this is the step most builders skip. A quality filter prevents your assistant from delivering mediocre output.",
-  },
-  "step6.guideTip": {
-    nl: "Uit de praktijkgids: test grensgevallen, laat iemand anders proberen en documenteer elke wijziging. Behandel de assistent als een nieuwe collega: bijsturen in de start is geen gebrek, maar normaal inloopproces.",
-    en: "From the practice guide: test edge cases, have someone who didn’t build it try it, and log each change. Treat the assistant like a new hire — early coaching is normal onboarding, not failure.",
-  },
-
-  "step7.subtitle": { nl: "Stel duidelijke grenzen voor je assistent.", en: "Set clear boundaries for your assistant." },
-  "step7.alwaysDo": { nl: "Altijd doen", en: "Always do" },
-  "step7.alwaysDoPlaceholder": {
-    nl: "Bijv. 'Begin altijd met de belangrijkste boodschap'",
-    en: "E.g. 'Always start with the most important message'",
-  },
-  "step7.neverDo": { nl: "Nooit doen", en: "Never do" },
-  "step7.neverDoPlaceholder": {
-    nl: "Bijv. 'Gebruik nooit jargon zonder uitleg'",
-    en: "E.g. 'Never use jargon without explanation'",
-  },
-  "step7.outOfScope": { nl: "Reactie bij out-of-scope vragen", en: "Out-of-scope response" },
-  "step7.outOfScopePlaceholder": {
-    nl: "Wat moet de assistent zeggen als iemand iets vraagt buiten zijn expertise?",
-    en: "What should the assistant say when asked something outside its expertise?",
-  },
-  "step7.missingInfo": { nl: "Protocol bij ontbrekende informatie", en: "Missing info protocol" },
-  "step7.missingInfoPlaceholder": {
-    nl: "Wat moet de assistent doen als de briefing onvolledig is?",
-    en: "What should the assistant do when the briefing is incomplete?",
-  },
-  "step7.guideTip": {
-    nl: "Uit de praktijkgids: regels zijn vangnetten — zonder expliciet altijd/nooit en duidelijk ontbrekende-info-gedrag improviseert het model. Zet compliance concreet. Plan herbekeuring wanneer je merk of regels wijzigen.",
-    en: "From the practice guide: rules are safety nets — without clear always/never and missing-info behavior, the model improvises. Make compliance explicit. Revisit when your brand or rules change.",
-  },
-
-  "step8.subtitle": {
-    nl: "De finishing touch: geef je assistent een identiteit.",
-    en: "The finishing touch: give your assistant an identity.",
-  },
-  "step8.name": { nl: "Naam van de assistent", en: "Assistant name" },
-  "step8.namePlaceholder": { nl: "Bijv. 'CopyBot Pro' of 'Mia'", en: "E.g. 'CopyBot Pro' or 'Mia'" },
-  "step8.description": { nl: "Omschrijving in één zin", en: "One-sentence description" },
-  "step8.descriptionPlaceholder": {
-    nl: "Bijv. 'Een senior email copywriter die conversiegerichte flows schrijft'",
-    en: "E.g. 'A senior email copywriter who creates conversion-focused flows'",
-  },
-  "step8.outputStructure": { nl: "Standaard outputstructuur", en: "Default output structure" },
-  "step8.outputStructurePlaceholder": {
-    nl: "Bijv. 'Onderwerpregel → Preview tekst → Body → CTA'",
-    en: "E.g. 'Subject line → Preview text → Body → CTA'",
-  },
-  "step8.lengthLimits": { nl: "Lengtelimieten", en: "Length limits" },
-  "step8.lengthLimitsPlaceholder": {
-    nl: "Bijv. 'Max 150 woorden voor email, max 280 tekens voor social'",
-    en: "E.g. 'Max 150 words for email, max 280 characters for social'",
-  },
-  "step8.variants": { nl: "Aantal varianten", en: "Number of variants" },
-  "step8.variantsPlaceholder": { nl: "Bijv. '3 varianten per verzoek'", en: "E.g. '3 variants per request'" },
-  "step8.kickoff": { nl: "Kick-off bericht", en: "Kick-off message" },
-  "step8.kickoffSub": {
-    nl: "Het eerste bericht dat de assistent stuurt wanneer geopend.",
-    en: "The first message the assistant sends when opened.",
-  },
-  "step8.kickoffPlaceholder": {
-    nl: "Bijv. 'Hoi! Ik ben je email copywriter. Vertel me over je doelgroep, het doel van je mail, en eventuele specifieke eisen — dan ga ik aan de slag.'",
-    en: "E.g. 'Hi! I'm your email copywriter. Tell me about your target audience, the goal of your email, and any specific requirements — and I'll get to work.'",
-  },
-  "step8.guideTip": {
-    nl: "Uit de praktijkgids: beschrijf je standaardlevering concreet (structuur, lengte, varianten) — niet alleen 'geef een tekst'. In de uiteindelijke prompt helpt Markdown (koppen, lijsten); houd rekening met een begrensde lengte (o.a. plafond rond 8.000 tekens) en kies focus boven volledigheid.",
-    en: "From the practice guide: describe the default deliverable concretely (structure, length, variants) — not just 'give text'. In the final prompt, Markdown (headings, lists) helps; keep the full system block within a sensible length (often ~8,000 characters) and favor focus over trying to say everything.",
-  },
-
-  "output.title": { nl: "Je AI-assistent is klaar!", en: "Your AI assistant is ready!" },
+  "output.title": { nl: "Je rules-pakket is klaar!", en: "Your rules bundle is ready!" },
   "output.completeness": { nl: "Volledigheid", en: "Completeness" },
   "output.charCount": { nl: "Tekens", en: "Characters" },
-  "output.tabInstruction": { nl: "Systeeminstructie", en: "System instruction" },
-  "output.tabKickoff": { nl: "Kick-off bericht", en: "Kick-off message" },
-  "output.maxChars": { nl: "Max 8.000 tekens", en: "Max 8,000 characters" },
+    "output.tabKickoff": { nl: "Kick-off bericht", en: "Kick-off message" },
+  "output.maxCharsHint": { nl: "Grote export (tot ~120k tekens)", en: "Large export (up to ~120k chars)" },
   "output.saveShare": { nl: "Opslaan & delen", en: "Save & share" },
   "output.actionCopy": { nl: "Kopiëer", en: "Copy" },
   "output.createLink": { nl: "Creëer een link", en: "Create a link" },
@@ -307,44 +182,33 @@ const t: TranslationMap = {
   "output.linkFailed": { nl: "Link maken mislukt. Controleer of de database klaar is.", en: "Could not create link. Check the database is set up." },
   "output.nothingToExport": { nl: "Geen kick-off tekst om te delen.", en: "No kick-off text to export." },
 
-  "sharePage.title": { nl: "Gedeelde assistent", en: "Shared assistant" },
-  "sharePage.sub": { nl: "Dit is een read-only weergave van de gegenereerde instructie.", en: "This is a read-only view of the generated instruction." },
+  "sharePage.title": { nl: "Gedeeld rules-pakket", en: "Shared rules bundle" },
+  "sharePage.sub": { nl: "Read-only weergave van AGENTS.md / export.", en: "Read-only view of the exported rules." },
   "sharePage.back": { nl: "Terug naar de wizard", en: "Back to the wizard" },
 
-  "header.modeGroup": { nl: "Wizardmodus", en: "Wizard mode" },
-  "header.mode.assistant": { nl: "Marketing-assistent", en: "Marketing assistant" },
-  "header.mode.dev_rules": { nl: "Team dev-rules", en: "Team dev rules" },
 
-  "output.titleDev": {
-    nl: "Je dev-assistent regels zijn klaar!",
-    en: "Your dev assistant rules are ready!",
-  },
-  "output.maxCharsDev": {
-    nl: "Grote export (tot ~120k tekens)",
-    en: "Large export (up to ~120k chars)",
-  },
 
-  "dev.step1.title": { nl: "Archetype & modules", en: "Archetype & modules" },
-  "dev.step1.subtitle": {
+  "rules.step1.title": { nl: "Archetype & modules", en: "Archetype & modules" },
+  "rules.step1.subtitle": {
     nl: "Kies het projecttype, pas modules aan en koppel aan jullie org baseline.",
     en: "Pick the project type, tune modules, and link your org baseline.",
   },
-  "dev.step1.baselineId": { nl: "Org baseline-versie", en: "Org baseline version" },
-  "dev.step1.baselineIdPlaceholder": {
+  "rules.step1.baselineId": { nl: "Org baseline-versie", en: "Org baseline version" },
+  "rules.step1.baselineIdPlaceholder": {
     nl: "engineering-baseline-v1",
     en: "engineering-baseline-v1",
   },
-  "dev.step1.publicWeb": { nl: "Publiek weboppervlak (SEO / robots relevant)", en: "Public web surface (SEO / robots relevant)" },
-  "dev.step1.publicWebHint": {
+  "rules.step1.publicWeb": { nl: "Publiek weboppervlak (SEO / robots relevant)", en: "Public web surface (SEO / robots relevant)" },
+  "rules.step1.publicWebHint": {
     nl: "Zet uit voor interne API’s of libraries — SEO- en robots-modules worden dan standaard uit.",
     en: "Turn off for internal APIs or libraries — SEO and robots modules default off.",
   },
-  "dev.step1.modules": { nl: "Rule-modules", en: "Rule modules" },
-  "dev.step1.modulesHint": {
+  "rules.step1.modules": { nl: "Rule-modules", en: "Rule modules" },
+  "rules.step1.modulesHint": {
     nl: "Aan/uit per module. Archetype bepaalt de start; aanpassingen zijn overrides.",
     en: "Toggle modules on/off. The archetype sets defaults; your toggles are overrides.",
   },
-  "dev.step1.info": {
+  "rules.step1.info": {
     nl: "Tier B: één archetype bepaalt welke onderdelen (API, SEO, …) standaard aan staan. Tier C: vul later per stap details in.",
     en: "Tier B: one archetype decides which areas (API, SEO, …) default on. Tier C: add detail per step later.",
   },
@@ -362,111 +226,111 @@ const t: TranslationMap = {
   "dev.archetype.data_pipeline": { nl: "Data / ETL", en: "Data / ETL" },
   "dev.archetype.data_pipeline.hint": { nl: "Batch, workflows, geen publieke site", en: "Batch, workflows, no public site" },
 
-  "dev.step2.title": { nl: "Stack & delivery", en: "Stack & delivery" },
-  "dev.step2.subtitle": {
+  "rules.step2.title": { nl: "Stack & delivery", en: "Stack & delivery" },
+  "rules.step2.subtitle": {
     nl: "Tech stack, architectuur, auth, API-stijl, Git, tests en security-notities.",
     en: "Tech stack, architecture, auth, API style, Git, tests, and security notes.",
   },
-  "dev.step2.techStack": { nl: "Tech stack", en: "Tech stack" },
-  "dev.step2.techStackPlaceholder": {
+  "rules.step2.techStack": { nl: "Tech stack", en: "Tech stack" },
+  "rules.step2.techStackPlaceholder": {
     nl: "Bijv. Node 22, Next 15, React 19, Tailwind 4, Drizzle, MySQL …",
     en: "E.g. Node 22, Next 15, React 19, Tailwind 4, Drizzle, MySQL …",
   },
-  "dev.step2.architecture": { nl: "Architectuur & mappen", en: "Architecture & folders" },
-  "dev.step2.architecturePlaceholder": {
+  "rules.step2.architecture": { nl: "Architectuur & mappen", en: "Architecture & folders" },
+  "rules.step2.architecturePlaceholder": {
     nl: "Feature folders, laagstructuur, importgrenzen …",
     en: "Feature folders, layers, import boundaries …",
   },
-  "dev.step2.auth": { nl: "Authenticatie", en: "Authentication" },
-  "dev.step2.apiStyle": { nl: "API-stijl", en: "API style" },
-  "dev.step2.deploy": { nl: "Deploy / hosting", en: "Deploy / hosting" },
-  "dev.step2.deployPlaceholder": { nl: "Bijv. Vercel, k8s, Combell …", en: "E.g. Vercel, k8s, managed VM …" },
-  "dev.step2.gitReview": { nl: "Git, PR, review, CI", en: "Git, PRs, review, CI" },
-  "dev.step2.gitReviewPlaceholder": {
+  "rules.step2.auth": { nl: "Authenticatie", en: "Authentication" },
+  "rules.step2.apiStyle": { nl: "API-stijl", en: "API style" },
+  "rules.step2.deploy": { nl: "Deploy / hosting", en: "Deploy / hosting" },
+  "rules.step2.deployPlaceholder": { nl: "Bijv. Vercel, k8s, Combell …", en: "E.g. Vercel, k8s, managed VM …" },
+  "rules.step2.gitReview": { nl: "Git, PR, review, CI", en: "Git, PRs, review, CI" },
+  "rules.step2.gitReviewPlaceholder": {
     nl: "Branch model, verplichte checks, wie mag mergen …",
     en: "Branch model, required checks, who merges …",
   },
-  "dev.step2.testBar": { nl: "Testdrempel vóór merge", en: "Test bar before merge" },
-  "dev.step2.testBarPlaceholder": {
+  "rules.step2.testBar": { nl: "Testdrempel vóór merge", en: "Test bar before merge" },
+  "rules.step2.testBarPlaceholder": {
     nl: "Bijv. lint, typecheck, unit tests, Playwright smoke …",
     en: "E.g. lint, typecheck, unit tests, Playwright smoke …",
   },
-  "dev.step2.security": { nl: "Security (project-specifiek)", en: "Security (project-specific)" },
-  "dev.step2.securityPlaceholder": {
+  "rules.step2.security": { nl: "Security (project-specifiek)", en: "Security (project-specific)" },
+  "rules.step2.securityPlaceholder": {
     nl: "Threat model, auth flows, headers, uploads …",
     en: "Threat model, auth flows, headers, uploads …",
   },
-  "dev.step2.seo": { nl: "SEO-notities", en: "SEO notes" },
-  "dev.step2.seoPlaceholder": { nl: "Canonicals, metadata, sitemap …", en: "Canonicals, metadata, sitemap …" },
-  "dev.step2.robots": { nl: "robots / noindex", en: "robots / noindex" },
-  "dev.step2.robotsPlaceholder": {
+  "rules.step2.seo": { nl: "SEO-notities", en: "SEO notes" },
+  "rules.step2.seoPlaceholder": { nl: "Canonicals, metadata, sitemap …", en: "Canonicals, metadata, sitemap …" },
+  "rules.step2.robots": { nl: "robots / noindex", en: "robots / noindex" },
+  "rules.step2.robotsPlaceholder": {
     nl: "Staging noindex, sitemap-URL …",
     en: "Staging noindex, sitemap URL …",
   },
-  "dev.step2.info": {
+  "rules.step2.info": {
     nl: "Dit voedt de project-overlay; de org baseline blijft de vloer voor heel het team.",
     en: "This feeds the project overlay; the org baseline stays the floor for the whole team.",
   },
 
-  "dev.step6.title": { nl: "PR- & mergekwaliteit", en: "PR & merge quality" },
-  "dev.step6.subtitle": {
+  "rules.step6.title": { nl: "PR- & mergekwaliteit", en: "PR & merge quality" },
+  "rules.step6.subtitle": {
     nl: "Checklist voor reviewers en CI — niet alleen voor AI-output.",
     en: "Checklist for reviewers and CI — not only for AI output.",
   },
-  "dev.step6.checklist": { nl: "Merge-criteria (max. 5)", en: "Merge criteria (max. 5)" },
-  "dev.step6.checklistPlaceholder": {
+  "rules.step6.checklist": { nl: "Merge-criteria (max. 5)", en: "Merge criteria (max. 5)" },
+  "rules.step6.checklistPlaceholder": {
     nl: "Voeg een criterium toe …",
     en: "Add a criterion …",
   },
-  "dev.step6.pill.tests": { nl: "Tests groen?", en: "Tests passing?" },
-  "dev.step6.pill.types": { nl: "Types / lint schoon?", en: "Types / lint clean?" },
-  "dev.step6.pill.a11y": { nl: "A11y voor UI-wijzigingen?", en: "A11y for UI changes?" },
-  "dev.step6.mistakes": { nl: "Veelvoorkomende PR-problemen", en: "Common PR issues" },
-  "dev.step6.mistakesPlaceholder": {
+  "rules.step6.pill.tests": { nl: "Tests groen?", en: "Tests passing?" },
+  "rules.step6.pill.types": { nl: "Types / lint schoon?", en: "Types / lint clean?" },
+  "rules.step6.pill.a11y": { nl: "A11y voor UI-wijzigingen?", en: "A11y for UI changes?" },
+  "rules.step6.mistakes": { nl: "Veelvoorkomende PR-problemen", en: "Common PR issues" },
+  "rules.step6.mistakesPlaceholder": {
     nl: "Bijv. ontbrekende migraties, te grote PR’s …",
     en: "E.g. missing migrations, oversized PRs …",
   },
-  "dev.step6.info": {
-    nl: "Zelfde patroon als de marketing-wizard: concrete criteria verslaan vage ‘even reviewen’.",
-    en: "Same pattern as the marketing wizard: concrete criteria beat vague ‘please review’.",
+  "rules.step6.info": {
+    nl: "Concrete merge-criteria verslaan vage ‘even reviewen’.",
+    en: "Concrete merge criteria beat vague ‘please review’.",
   },
 
-  "dev.step8.title": { nl: "Repo-identiteit & export", en: "Repo identity & export" },
-  "dev.step8.subtitle": {
+  "rules.step8.title": { nl: "Repo-identiteit & export", en: "Repo identity & export" },
+  "rules.step8.subtitle": {
     nl: "Naam voor het pakket en optionele kick-off voor nieuwe devs.",
     en: "Name for the bundle and optional kick-off for new devs.",
   },
-  "dev.step8.repoName": { nl: "Repo / teamnaam", en: "Repo / team name" },
-  "dev.step8.repoNamePlaceholder": { nl: "assistant-craft-tool", en: "my-product-web" },
-  "dev.step8.variants": { nl: "Tooling-notitie (optioneel)", en: "Tooling note (optional)" },
-  "dev.step8.variantsPlaceholder": {
+  "rules.step8.repoName": { nl: "Repo / teamnaam", en: "Repo / team name" },
+  "rules.step8.repoNamePlaceholder": { nl: "assistant-craft-tool", en: "my-product-web" },
+  "rules.step8.variants": { nl: "Tooling-notitie (optioneel)", en: "Tooling note (optional)" },
+  "rules.step8.variantsPlaceholder": {
     nl: "Bijv. Cursor + Claude Code",
     en: "E.g. Cursor + Claude Code",
   },
-  "dev.step8.description": { nl: "Eén zin beschrijving", en: "One-line description" },
-  "dev.step8.descriptionPlaceholder": {
+  "rules.step8.description": { nl: "Eén zin beschrijving", en: "One-line description" },
+  "rules.step8.descriptionPlaceholder": {
     nl: "Bijv. 'Regels voor onze Next.js monorepo'",
     en: "E.g. 'Rules for our Next.js monorepo'",
   },
-  "dev.step8.outputNote": { nl: "Extra exportnotitie", en: "Extra export note" },
-  "dev.step8.outputNoteSub": {
+  "rules.step8.outputNote": { nl: "Extra exportnotitie", en: "Extra export note" },
+  "rules.step8.outputNoteSub": {
     nl: "Vrij veld voor bv. paden naar interne docs.",
     en: "Free field e.g. paths to internal docs.",
   },
-  "dev.step8.outputStructurePlaceholder": {
+  "rules.step8.outputStructurePlaceholder": {
     nl: "Bijv. 'Plaats AGENTS.md in root; .cursor/rules uit zip'",
     en: "E.g. 'Put AGENTS.md in repo root; copy .cursor/rules'",
   },
-  "dev.step8.kickoff": { nl: "Kick-off voor nieuwe devs", en: "Kick-off for new devs" },
-  "dev.step8.kickoffSub": {
+  "rules.step8.kickoff": { nl: "Kick-off voor nieuwe devs", en: "Kick-off for new devs" },
+  "rules.step8.kickoffSub": {
     nl: "Korte eerste boodschap bij onboarding (optioneel).",
     en: "Short first message when onboarding (optional).",
   },
-  "dev.step8.kickoffPlaceholder": {
+  "rules.step8.kickoffPlaceholder": {
     nl: "Welkom — lees AGENTS.md en open .cursor/rules vóór je eerste PR.",
     en: "Welcome — read AGENTS.md and skim .cursor/rules before your first PR.",
   },
-  "dev.step8.guideTip": {
+  "rules.step8.guideTip": {
     nl: "Je krijgt AGENTS.md plus .cursor/rules/*.mdc met juiste globs. Houd bestanden gefocust; splits later verder op als ze te lang worden.",
     en: "You get AGENTS.md plus .cursor/rules/*.mdc with appropriate globs. Keep files focused; split further if they grow too long.",
   },

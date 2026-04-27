@@ -41,41 +41,6 @@ function clampFabTranslate(
 
 const STEP_HINTS: Record<number, { en: string; nl: string }> = {
   1: {
-    en: "What domain should my assistant specialize in?",
-    nl: "In welk domein moet mijn assistent gespecialiseerd zijn?",
-  },
-  2: {
-    en: "What job title and experience level fits my use case?",
-    nl: "Welke functietitel en ervaringsniveau past bij mijn situatie?",
-  },
-  3: {
-    en: "What core belief should drive my assistant's approach?",
-    nl: "Welke kernovertuiging moet de aanpak van mijn assistent sturen?",
-  },
-  4: {
-    en: "How should my assistant sound? Give me tone examples.",
-    nl: "Hoe moet mijn assistent klinken? Geef me toonvoorbeelden.",
-  },
-  5: {
-    en: "Help me describe my target audience clearly.",
-    nl: "Help me mijn doelgroep duidelijk te omschrijven.",
-  },
-  6: {
-    en: "What quality checks should my assistant perform?",
-    nl: "Welke kwaliteitscontroles moet mijn assistent uitvoeren?",
-  },
-  7: {
-    en: "What rules should I set for my assistant?",
-    nl: "Welke regels moet ik instellen voor mijn assistent?",
-  },
-  8: {
-    en: "Help me write a good kick-off message.",
-    nl: "Help me een goed opstartbericht te schrijven.",
-  },
-};
-
-const DEV_STEP_HINTS: Record<number, { en: string; nl: string }> = {
-  1: {
     en: "Which archetype fits our repo, and should SEO/robots be on?",
     nl: "Welk archetype past bij onze repo, en moeten SEO/robots aan?",
   },
@@ -147,7 +112,7 @@ export default function AIAssistantPanel() {
 
   useEffect(() => {
     setMessages([]);
-  }, [step, data.wizardMode]);
+  }, [step]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -232,8 +197,7 @@ export default function AIAssistantPanel() {
     openPanel();
   };
 
-  const hints = data.wizardMode === "dev_rules" ? DEV_STEP_HINTS : STEP_HINTS;
-  const hint = hints[step]?.[lang] || hints[step]?.en || "";
+  const hint = STEP_HINTS[step]?.[lang] || STEP_HINTS[step]?.en || "";
 
   const handleHintClick = () => {
     setInput(hint);

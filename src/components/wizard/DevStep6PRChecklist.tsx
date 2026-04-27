@@ -10,9 +10,9 @@ export default function DevStep6PRChecklist() {
   const [newCriterion, setNewCriterion] = useState("");
 
   const checklistPills = [
-    tr("dev.step6.pill.tests", lang),
-    tr("dev.step6.pill.types", lang),
-    tr("dev.step6.pill.a11y", lang),
+    tr("rules.step6.pill.tests", lang),
+    tr("rules.step6.pill.types", lang),
+    tr("rules.step6.pill.a11y", lang),
   ];
 
   const addCriterion = (val: string) => {
@@ -30,13 +30,13 @@ export default function DevStep6PRChecklist() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-1 text-xl font-semibold sm:text-2xl">{tr("dev.step6.title", lang)}</h2>
-        <p className="text-(--color-muted-foreground)">{tr("dev.step6.subtitle", lang)}</p>
+        <h2 className="mb-1 text-xl font-semibold sm:text-2xl">{tr("rules.step6.title", lang)}</h2>
+        <p className="text-(--color-muted-foreground)">{tr("rules.step6.subtitle", lang)}</p>
       </div>
 
       <div>
         <label className="mb-2 block text-sm font-medium">
-          {tr("dev.step6.checklist", lang)} ({data.checklist.length}/5)
+          {tr("rules.step6.checklist", lang)} ({data.checklist.length}/5)
         </label>
         <SmartPillSelector
           category="PR merge criteria"
@@ -48,7 +48,7 @@ export default function DevStep6PRChecklist() {
           <input
             type="text"
             className="input-field flex-1"
-            placeholder={tr("dev.step6.checklistPlaceholder", lang)}
+            placeholder={tr("rules.step6.checklistPlaceholder", lang)}
             value={newCriterion}
             onChange={(e) => setNewCriterion(e.target.value)}
             onKeyDown={(e) => {
@@ -81,17 +81,17 @@ export default function DevStep6PRChecklist() {
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">{tr("dev.step6.mistakes", lang)}</label>
+        <label className="mb-2 block text-sm font-medium">{tr("rules.step6.mistakes", lang)}</label>
         <textarea
           className="input-field min-h-[100px] resize-y"
-          placeholder={tr("dev.step6.mistakesPlaceholder", lang)}
+          placeholder={tr("rules.step6.mistakesPlaceholder", lang)}
           value={data.briefingMistakes}
           onChange={(e) => updateData({ briefingMistakes: e.target.value })}
         />
       </div>
 
       <div className="info-box">
-        <p className="text-sm">{tr("dev.step6.info", lang)}</p>
+        <p className="text-sm">{tr("rules.step6.info", lang)}</p>
       </div>
     </div>
   );

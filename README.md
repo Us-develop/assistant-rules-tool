@@ -76,8 +76,8 @@ npm run db:migrate
 
 # 4. Run the app
 npm run dev
-# → open http://localhost:3000       (the wizard)
-# → open http://localhost:3000/admin (HTTP Basic Auth prompt)
+# → open http://localhost:3001       (the wizard)
+# → open http://localhost:3001/admin (HTTP Basic Auth prompt)
 ```
 
 ### Don't have MySQL locally?
@@ -122,7 +122,7 @@ npm run build                  # produces .next/standalone/
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start Next.js in dev mode on port 3000 |
+| `npm run dev` | Start Next.js in dev mode on port **3001** |
 | `npm run build` | Production build (emits `.next/standalone/`) |
 | `npm start` | Start the built app |
 | `npm run lint` | ESLint (next/core-web-vitals + next/typescript) |

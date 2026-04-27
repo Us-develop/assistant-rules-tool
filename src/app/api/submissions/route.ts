@@ -42,8 +42,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const [result] = await db.insert(schema.submissions).values({
       language,
       assistantName: data.assistantName || null,
-      domain: data.domain || data.customDomain || null,
-      jobTitle: data.jobTitle || null,
+      domain: data.devRules.archetype || null,
+      jobTitle: null,
       data,
       generatedPrompt,
       kickoffMessage: kickoffMessage || null,

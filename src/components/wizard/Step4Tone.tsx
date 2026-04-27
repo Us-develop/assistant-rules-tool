@@ -8,22 +8,22 @@ export default function Step4Tone() {
   const { lang, data, updateData } = useWizard();
 
   const tonePills = [
-    tr("step4.tonePills.direct", lang),
-    tr("step4.tonePills.warm", lang),
-    tr("step4.tonePills.energetic", lang),
+    tr("rules.step4.tonePills.direct", lang),
+    tr("rules.step4.tonePills.warm", lang),
+    tr("rules.step4.tonePills.energetic", lang),
   ];
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-1 text-xl font-semibold sm:text-2xl">{tr("step4.title", lang)}</h2>
-        <p className="text-(--color-muted-foreground)">{tr("step4.subtitle", lang)}</p>
+        <h2 className="mb-1 text-xl font-semibold sm:text-2xl">{tr("rules.step4.title", lang)}</h2>
+        <p className="text-(--color-muted-foreground)">{tr("rules.step4.subtitle", lang)}</p>
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">{tr("step4.toneProfile", lang)}</label>
+        <label className="mb-2 block text-sm font-medium">{tr("rules.step4.toneProfile", lang)}</label>
         <SmartPillSelector
-          category="tone profiles"
+          category="communication tone"
           options={tonePills}
           selected={data.toneProfile}
           onToggle={(val) => {
@@ -36,7 +36,7 @@ export default function Step4Tone() {
         <input
           type="text"
           className="input-field mt-3"
-          placeholder={tr("step4.tonePlaceholder", lang)}
+          placeholder={tr("rules.step4.tonePlaceholder", lang)}
           value={data.customTone}
           onChange={(e) => updateData({ customTone: e.target.value })}
         />
@@ -45,22 +45,22 @@ export default function Step4Tone() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="do-box">
           <label className="mb-2 block text-sm font-semibold">
-            {tr("step4.doLabel", lang)}
+            {tr("rules.step4.doLabel", lang)}
           </label>
           <textarea
             className="input-field min-h-[120px] resize-y"
-            placeholder={tr("step4.doPlaceholder", lang)}
+            placeholder={tr("rules.step4.doPlaceholder", lang)}
             value={data.doExamples}
             onChange={(e) => updateData({ doExamples: e.target.value })}
           />
         </div>
         <div className="dont-box">
           <label className="mb-2 block text-sm font-semibold">
-            {tr("step4.dontLabel", lang)}
+            {tr("rules.step4.dontLabel", lang)}
           </label>
           <textarea
             className="input-field min-h-[120px] resize-y"
-            placeholder={tr("step4.dontPlaceholder", lang)}
+            placeholder={tr("rules.step4.dontPlaceholder", lang)}
             value={data.dontExamples}
             onChange={(e) => updateData({ dontExamples: e.target.value })}
           />
@@ -68,9 +68,9 @@ export default function Step4Tone() {
       </div>
 
       <div className="tip-box">
-        <p className="text-sm">{tr("step4.tip", lang)}</p>
+        <p className="text-sm">{tr("rules.step4.tip", lang)}</p>
         <p className="mt-3 border-t border-(--color-border) pt-3 text-sm">
-          {tr("step4.guideTip", lang)}
+          {tr("rules.step4.guideTip", lang)}
         </p>
       </div>
     </div>

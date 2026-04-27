@@ -5,7 +5,7 @@ import { useWizard } from "./WizardContext";
 import { tr } from "@/lib/translations";
 
 export default function Header() {
-  const { lang, setLang, data, setWizardMode } = useWizard();
+  const { lang, setLang } = useWizard();
 
   return (
     <header className="sticky top-0 z-50 border-b border-(--color-border) bg-(--color-card)/85 pt-[max(0.75rem,env(safe-area-inset-top,0px))] backdrop-blur-md">
@@ -24,26 +24,6 @@ export default function Header() {
           </span>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <div
-            className="flex max-w-full items-center gap-0.5 rounded-full bg-(--color-muted) p-1"
-            role="group"
-            aria-label={tr("header.modeGroup", lang)}
-          >
-            {(["assistant", "dev_rules"] as const).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => setWizardMode(mode)}
-                className={`max-w-[140px] truncate rounded-full px-2.5 py-1 text-xs font-medium transition-all sm:max-w-none sm:px-3 sm:text-sm ${
-                  data.wizardMode === mode
-                    ? "bg-(--color-primary) text-(--color-primary-foreground)"
-                    : "text-(--color-muted-foreground)"
-                }`}
-              >
-                {tr(`header.mode.${mode}`, lang)}
-              </button>
-            ))}
-          </div>
           <div className="flex items-center gap-1 rounded-full bg-(--color-muted) p-1">
             {(["nl", "en"] as const).map((code) => (
               <button

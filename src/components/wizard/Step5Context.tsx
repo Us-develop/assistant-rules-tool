@@ -6,29 +6,29 @@ import SmartPillSelector from "./SmartPillSelector";
 
 export default function Step5Context() {
   const { lang, data, updateData } = useWizard();
-  const channelOptions = tr("step5.channelPills", lang).split(",");
+  const channelOptions = tr("rules.step5.channelPills", lang).split(",");
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-1 text-xl font-semibold sm:text-2xl">{tr("step5.title", lang)}</h2>
-        <p className="text-(--color-muted-foreground)">{tr("step5.subtitle", lang)}</p>
+        <h2 className="mb-1 text-xl font-semibold sm:text-2xl">{tr("rules.step5.title", lang)}</h2>
+        <p className="text-(--color-muted-foreground)">{tr("rules.step5.subtitle", lang)}</p>
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">{tr("step5.audience", lang)}</label>
+        <label className="mb-2 block text-sm font-medium">{tr("rules.step5.audience", lang)}</label>
         <textarea
           className="input-field min-h-[100px] resize-y"
-          placeholder={tr("step5.audiencePlaceholder", lang)}
+          placeholder={tr("rules.step5.audiencePlaceholder", lang)}
           value={data.targetAudience}
           onChange={(e) => updateData({ targetAudience: e.target.value })}
         />
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">{tr("step5.channels", lang)}</label>
+        <label className="mb-2 block text-sm font-medium">{tr("rules.step5.channels", lang)}</label>
         <SmartPillSelector
-          category="channels"
+          category="tools and channels"
           options={channelOptions}
           selected={data.channels}
           onToggle={(val) => {
@@ -41,17 +41,17 @@ export default function Step5Context() {
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">{tr("step5.brandPromise", lang)}</label>
+        <label className="mb-2 block text-sm font-medium">{tr("rules.step5.brandPromise", lang)}</label>
         <textarea
           className="input-field min-h-[80px] resize-y"
-          placeholder={tr("step5.brandPromisePlaceholder", lang)}
+          placeholder={tr("rules.step5.brandPromisePlaceholder", lang)}
           value={data.brandPromise}
           onChange={(e) => updateData({ brandPromise: e.target.value })}
         />
       </div>
 
       <div className="info-box">
-        <p className="text-sm">{tr("step5.guideTip", lang)}</p>
+        <p className="text-sm">{tr("rules.step5.guideTip", lang)}</p>
       </div>
     </div>
   );

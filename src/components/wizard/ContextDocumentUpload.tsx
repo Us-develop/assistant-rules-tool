@@ -29,7 +29,7 @@ export default function ContextDocumentUpload({ lang, documents, onChange }: Pro
       for (const file of Array.from(fileList)) {
         if (list.length >= CONTEXT_DOC_LIMITS.maxFiles) {
           setError(
-            tr("step1.uploadErrorMaxFiles", lang).replace(
+            tr("rules.documents.uploadErrorMaxFiles", lang).replace(
               "{n}",
               String(CONTEXT_DOC_LIMITS.maxFiles),
             ),
@@ -38,7 +38,7 @@ export default function ContextDocumentUpload({ lang, documents, onChange }: Pro
         }
 
         if (file.size > MAX_CLIENT_BYTES) {
-          setError(tr("step1.uploadErrorTooLarge", lang));
+          setError(tr("rules.documents.uploadErrorTooLarge", lang));
           continue;
         }
 
@@ -53,12 +53,12 @@ export default function ContextDocumentUpload({ lang, documents, onChange }: Pro
           const payload = (await res.json().catch(() => ({}))) as { name?: string; text?: string; error?: string };
 
           if (!res.ok) {
-            setError(payload.error || tr("step1.uploadErrorGeneric", lang));
+            setError(payload.error || tr("rules.documents.uploadErrorGeneric", lang));
             continue;
           }
 
           if (!payload.text?.trim()) {
-            setError(tr("step1.uploadErrorEmpty", lang));
+            setError(tr("rules.documents.uploadErrorEmpty", lang));
             continue;
           }
 
@@ -71,7 +71,7 @@ export default function ContextDocumentUpload({ lang, documents, onChange }: Pro
           const name = payload.name || file.name;
           list = [...list, { id, name, text }];
         } catch {
-          setError(tr("step1.uploadErrorGeneric", lang));
+          setError(tr("rules.documents.uploadErrorGeneric", lang));
         } finally {
           setBusy(false);
         }
@@ -95,8 +95,8 @@ export default function ContextDocumentUpload({ lang, documents, onChange }: Pro
           <Paperclip className="h-5 w-5" aria-hidden />
         </span>
         <div>
-          <p className="text-sm font-medium text-(--color-foreground)">{tr("step1.uploadTitle", lang)}</p>
-          <p className="mt-1 text-xs text-(--color-muted-foreground)">{tr("step1.uploadHint", lang)}</p>
+          <p className="text-sm font-medium text-(--color-foreground)">{tr("rules.documents.uploadTitle", lang)}</p>
+          <p className="mt-1 text-xs text-(--color-muted-foreground)">{tr("rules.documents.uploadHint", lang)}</p>
         </div>
       </div>
 
@@ -119,7 +119,7 @@ export default function ContextDocumentUpload({ lang, documents, onChange }: Pro
           className="inline-flex items-center gap-1.5 rounded-full border border-(--color-foreground) bg-(--color-card) px-3 py-1.5 text-sm font-medium text-(--color-foreground) transition-colors hover:bg-(--color-muted) disabled:opacity-50"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
-          {tr("step1.uploadButton", lang)}
+          {tr("rules.documents.uploadButton", lang)}
         </button>
         {documents.length > 0 && (
           <span className="text-xs text-(--color-muted-foreground)">
@@ -139,13 +139,13 @@ export default function ContextDocumentUpload({ lang, documents, onChange }: Pro
                 {d.name}
               </span>
               <span className="shrink-0 text-xs text-(--color-muted-foreground)">
-                {d.text.length.toLocaleString()} {tr("step1.uploadChars", lang)}
+                {d.text.length.toLocaleString()} {tr("rules.documents.uploadChars", lang)}
               </span>
               <button
                 type="button"
                 onClick={() => remove(d.id)}
                 className="shrink-0 rounded-full p-1 text-(--color-muted-foreground) hover:bg-(--color-muted) hover:text-(--color-foreground)"
-                aria-label={tr("step1.uploadRemove", lang)}
+                aria-label={tr("rules.documents.uploadRemove", lang)}
               >
                 <X className="h-4 w-4" />
               </button>

@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Assistant Craft Tool",
+  title: "Team rules craft tool",
   description:
-    "Craft a tailored AI assistant system prompt in 8 guided steps. Bilingual (NL/EN).",
+    "Generate AGENTS.md and Cursor rules for your repository in guided steps. Bilingual (NL/EN).",
   icons: {
     icon: "/logo-us.svg",
   },

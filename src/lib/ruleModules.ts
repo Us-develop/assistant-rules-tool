@@ -109,9 +109,6 @@ export const DEFAULT_MODULES_BY_ARCHETYPE: Record<ProjectArchetype, Record<RuleM
 
 /** Archetype defaults plus public-web adjustment, before user module overrides. */
 export function getModuleDefaultsForProfile(data: WizardData): Record<RuleModuleId, boolean> {
-  if (data.wizardMode !== "dev_rules") {
-    return { ...DEFAULT_MODULES_BY_ARCHETYPE.next_fullstack };
-  }
   const { archetype, hasPublicWeb } = data.devRules;
   const arch = archetype as ProjectArchetype;
   const base = { ...DEFAULT_MODULES_BY_ARCHETYPE[arch] };
@@ -124,9 +121,6 @@ export function getModuleDefaultsForProfile(data: WizardData): Record<RuleModule
 
 export function getResolvedModules(data: WizardData): Record<RuleModuleId, boolean> {
   const base = getModuleDefaultsForProfile(data);
-  if (data.wizardMode !== "dev_rules") {
-    return base;
-  }
   const { moduleOverrides } = data.devRules;
   for (const id of RULE_MODULES) {
     if (id in moduleOverrides) {

@@ -22,7 +22,7 @@ function getRequestOrigin(request: NextRequest): string {
   if (host) {
     return `${proto}://${host}`;
   }
-  return "http://localhost:3000";
+  return "http://localhost:3001";
 }
 
 export const runtime = "nodejs";
