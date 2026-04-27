@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1714000000000,
+      "tag": "0000_create_submissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1745000000000,
+      "tag": "0001_prompt_shares",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1748000000000,
+      "tag": "0002_submissions_generated_prompt_longtext",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1748000001000,
+      "tag": "0003_prompt_shares_generated_prompt_longtext",
+      "breakpoints": true
+    }
+  ]
+}

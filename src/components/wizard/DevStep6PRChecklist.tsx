@@ -1,0 +1,98 @@
+"use client";
+
+import { useState } from "react";
+import { useWizard } from "./WizardContext";
+import { tr } from "@/lib/translations";
+import SmartPillSelector from "./SmartPillSelector";
+
+export default function DevStep6PRChecklist() {
+  const { lang, data, updateData } = useWizard();
+  const [newCriterion, setNewCriterion] = useState("");
+
+  const checklistPills = [
+    tr("dev.step6.pill.tests", lang),
+    tr("dev.step6.pill.types", lang),
+    tr("dev.step6.pill.a11y", lang),
+  ];
+
+  const addCriterion = (val: string) => {
+    const trimmed = val.trim();
+    if (!trimmed) return;
+    if (data.checklist.length >= 5) return;
+    if (data.checklist.includes(trimmed)) return;
+    updateData({ checklist: [...data.checklist, trimmed] });
+  };
+
+  const removeCriterion = (val: string) => {
+    updateData({ checklist: data.checklist.filter((c) => c !== val) });
+  };
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="mb-1 text-xl font-semibold sm:text-2xl">{tr("dev.step6.title", lang)}</h2>
+        <p className="text-(--color-muted-foreground)">{tr("dev.step6.subtitle", lang)}</p>
+      </div>
+
+      <div>
+        <label className="mb-2 block text-sm font-medium">
+          {tr("dev.step6.checklist", lang)} ({data.checklist.length}/5)
+        </label>
+        <SmartPillSelector
+          category="PR merge criteria"
+          options={checklistPills.filter((p) => !data.checklist.includes(p))}
+          selected={[]}
+          onToggle={(val) => addCriterion(val)}
+        />
+        <div className="mt-3 flex gap-2">
+          <input
+            type="text"
+            className="input-field flex-1"
+            placeholder={tr("dev.step6.checklistPlaceholder", lang)}
+            value={newCriterion}
+            onChange={(e) => setNewCriterion(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                addCriterion(newCriterion);
+                setNewCriterion("");
+              }
+            }}
+            disabled={data.checklist.length >= 5}
+          />
+        </div>
+        {data.checklist.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {data.checklist.map((c) => (
+              <span key={c} className="pill-tag active flex items-center gap-1 text-sm">
+                {c}
+                <button
+                  type="button"
+                  onClick={() => removeCriterion(c)}
+                  className="ml-1 opacity-70 hover:opacity-100"
+                  aria-label={`Remove ${c}`}
+                >
+                  <span className="material-icons-outlined text-sm">close</span>
+                </button>
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div>
+        <label className="mb-2 block text-sm font-medium">{tr("dev.step6.mistakes", lang)}</label>
+        <textarea
+          className="input-field min-h-[100px] resize-y"
+          placeholder={tr("dev.step6.mistakesPlaceholder", lang)}
+          value={data.briefingMistakes}
+          onChange={(e) => updateData({ briefingMistakes: e.target.value })}
+        />
+      </div>
+
+      <div className="info-box">
+        <p className="text-sm">{tr("dev.step6.info", lang)}</p>
+      </div>
+    </div>
+  );
+}
